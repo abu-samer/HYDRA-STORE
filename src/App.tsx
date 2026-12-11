@@ -5,12 +5,10 @@ import Footer from './components/Footer';
 import Home from './pages/Home';
 import Products from './pages/Products';
 import Shipping from './pages/Shipping';
-import { type Product } from './data/products';
-
-export interface CartItem {
-  product: Product;
-  quantity: number;
-}
+import { CartProvider, useCart } from './contexts/CartContext';
+import Cart from './pages/Cart';
+import Checkout from './pages/Checkout';
+import Warranty from './pages/Warranty';
 
 export default function App() {
   // 1. Dark Mode State
@@ -23,49 +21,28 @@ export default function App() {
     localStorage.setItem('hydra_dark', String(darkMode));
   }, [darkMode]);
 
-  // 2. Cart State
-  const [cart, setCart] = useState<CartItem[]>(() => {
-    const saved = localStorage.getItem('hydra_cart');
-    return saved ? JSON.parse(saved) : [];
-  });
-
-  useEffect(() => {
-    localStorage.setItem('hydra_cart', JSON.stringify(cart));
-  }, [cart]);
-
-  const addToCart = (product: Product) => {
-    setCart((prev) => {
-      const existing = prev.find((item) => item.product.id === product.id);
-      if (existing) {
-        return prev.map((item) =>
-          item.product.id === product.id
-            ? { ...item, quantity: item.quantity + 1 }
-            : item
-        );
-      }
-      return [...prev, { product, quantity: 1 }];
-    });
-  };
-
-  const cartCount = cart.reduce((sum, item) => sum + item.quantity, 0);
-
   return (
     <BrowserRouter>
-      <div className="bg-gray-50 dark:bg-gray-950 text-gray-800 dark:text-gray-100 min-h-screen flex flex-col transition-colors">
-        <Header
-          cartCount={cartCount}
-          darkMode={darkMode}
-          toggleDarkMode={() => setDarkMode(!darkMode)}
-        />
-
-        <Routes>
-          <Route path="/" element={<Home addToCart={addToCart} />} />
-          <Route path="/products" element={<Products addToCart={addToCart} />} />
-          <Route path="/shipping" element={<Shipping />} />
-        </Routes>
-
-        <Footer />
-      </div>
+      <CartProvider>
+        <StoreLayout darkMode={darkMode} toggleDarkMode={() => setDarkMode(!darkMode)} />
+      </CartProvider>
     </BrowserRouter>
   );
+}
+
+function StoreLayout({ darkMode, toggleDarkMode }: { darkMode: boolean; toggleDarkMode: () => void }) {
+  const { products, addProductToCart } = useCart();
+  const cartCount = products.reduce((sum, item) => sum + item.quantity, 0);
+  return <div className="bg-gray-50 dark:bg-gray-950 text-gray-800 dark:text-gray-100 min-h-screen flex flex-col transition-colors">
+    <Header cartCount={cartCount} darkMode={darkMode} toggleDarkMode={toggleDarkMode} />
+    <Routes>
+      <Route path="/" element={<Home addToCart={addProductToCart} />} />
+      <Route path="/products" element={<Products addToCart={addProductToCart} />} />
+      <Route path="/shipping" element={<Shipping />} />
+      <Route path="/cart" element={<Cart />} />
+      <Route path="/checkout" element={<Checkout />} />
+      <Route path="/warranty" element={<Warranty />} />
+    </Routes>
+    <Footer />
+  </div>;
 }

@@ -6,6 +6,7 @@ export interface Product {
   category: ProductCategory;
   price: number;
   oldPrice?: number;
+  rating?: number;
   image: string;
   description: string;
 }
