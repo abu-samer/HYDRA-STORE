@@ -62,6 +62,10 @@ export default function App() {
           <Route path="/" element={<Home addToCart={addToCart} />} />
           <Route path="/products" element={<Products addToCart={addToCart} />} />
           <Route path="/shipping" element={<Shipping />} />
+          <Route path='/products-info' element={<ProductsInfo/>}></Route>
+          <Route path='/login' element={<Login/>}></Route>
+          <Route path='/register' element={<Register/>}></Route>
+          <Route path='/about' element={<About/>}></Route>
         </Routes>
 
         <Footer />
