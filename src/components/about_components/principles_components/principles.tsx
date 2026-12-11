@@ -1,4 +1,4 @@
-import '../../../tailwindFile.css'
+
 
 const PrinciplesComponent:any = (props:any) =>
 {

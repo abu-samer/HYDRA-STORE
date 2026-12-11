@@ -5,6 +5,10 @@ import Footer from './components/Footer';
 import Home from './pages/Home';
 import Products from './pages/Products';
 import Shipping from './pages/Shipping';
+import ProductsInfo from './pages/ProductsInfo';
+import Login from './pages/Login';
+import Register from './pages/Register';
+import About from './pages/About';
 import { type Product } from './data/products';
 
 export interface CartItem {
@@ -62,10 +66,10 @@ export default function App() {
           <Route path="/" element={<Home addToCart={addToCart} />} />
           <Route path="/products" element={<Products addToCart={addToCart} />} />
           <Route path="/shipping" element={<Shipping />} />
-          <Route path='/products-info' element={<ProductsInfo/>}></Route>
-          <Route path='/login' element={<Login/>}></Route>
-          <Route path='/register' element={<Register/>}></Route>
-          <Route path='/about' element={<About/>}></Route>
+          <Route path="/products-info/:id" element={<ProductsInfo addToCart={addToCart} />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/register" element={<Register />} />
+          <Route path="/about" element={<About />} />
         </Routes>
 
         <Footer />

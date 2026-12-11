@@ -1,4 +1,4 @@
-import '../../tailwindFile.css'
+
 import './principles_components/principles'
 import PrinciplesComponent from './principles_components/principles'
 

@@ -1,4 +1,4 @@
-import '../../../tailwindFile.css'
+
 
 const TechnicalSpecification:any = (props:any) =>
 {

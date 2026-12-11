@@ -1,4 +1,4 @@
-import '../tailwindFile.css'
+
 import AboutHeader from '../components/about_components/aboutHeader'
 import AboutBenefits from '../components/about_components/aboutBenefits'
 import AboutPrinciples from '../components/about_components/aboutPrinciples'

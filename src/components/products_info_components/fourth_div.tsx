@@ -1,4 +1,4 @@
-import '../../tailwindFile.css'
+
 import Rating from './fourthDiv_components/ratingComments'
 
 const FourthDiv:any = () =>

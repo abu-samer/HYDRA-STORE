@@ -1,4 +1,4 @@
-import '../../tailwindFile.css'
+
 import TechnicalSpecification from './thirdDiv_components/technicalSpecification'
 
 const ThirdDiv:any = () => {

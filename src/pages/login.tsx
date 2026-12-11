@@ -1,4 +1,4 @@
-import '../tailwindFile.css'
+
 import LoginHeader from '../components/login_register_components/loginHeader'
 import LoginBody from '../components/login_register_components/loginBody'
 
