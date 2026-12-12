@@ -3,6 +3,7 @@ import { signInWithEmailAndPassword } from 'firebase/auth';
 import { getAuth } from "firebase/auth";
 import { useState } from 'react';
 import { app } from '../../hooks/firebase';
+import { Navigate } from 'react-router-dom';
 
 
 
@@ -27,6 +28,14 @@ const LoginBody = () => {
         email: credentianl.user.email
       }));
       navigate("/");
+      if (!localStorage.getItem("token")) {
+        
+        return <Navigate to="/login" replace/>;
+      }
+      else
+      {
+        navigate("/");
+      }
     }
     catch(error) {
       setError("Invalid email or password");
