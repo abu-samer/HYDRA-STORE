@@ -1,11 +1,39 @@
 import { Link, useNavigate } from 'react-router-dom';
+import { signInWithEmailAndPassword } from 'firebase/auth';
+import { getAuth } from "firebase/auth";
+import { useState } from 'react';
+import { app } from '../../hooks/firebase';
+
+
 
 const LoginBody = () => {
   const navigate = useNavigate();
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
 
-  const handleSubmit = (e: React.FormEvent<HTMLButtonElement>) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLButtonElement>) => {
     e.preventDefault();
-    navigate('/');
+    setError("");
+    //navigate('/');
+    try {
+      const auth = getAuth(app);
+      const credentianl = await signInWithEmailAndPassword(auth, email, password);
+      const token = await credentianl.user.getIdToken();
+
+      localStorage.setItem("token", token);
+      localStorage.setItem("userInfo", JSON.stringify({
+        uid: credentianl.user.uid,
+        email: credentianl.user.email
+      }));
+      navigate("/");
+    }
+    catch(error) {
+      setError("Invalid email or password");
+      console.log("Login error", error);
+    }
+
+    //const response = await fetch("");
   };
 
   return (
@@ -18,6 +46,7 @@ const LoginBody = () => {
           type="email"
           id="Email"
           name="Email"
+          onChange={(e) => setEmail(e.target.value)}
           placeholder="name@domain.com"
           className="w-full border border-gray-300 dark:border-gray-700 bg-gray-100 dark:bg-gray-800 text-gray-900 dark:text-white placeholder:text-gray-400 dark:placeholder:text-gray-500 rounded-lg h-10 p-2 focus:outline-none focus:border-blue-600"
           required
@@ -32,6 +61,7 @@ const LoginBody = () => {
           type="password"
           id="Password"
           name="Password"
+          onChange={(e) => setPassword(e.target.value)}
           placeholder="Enter your password"
           className="w-full border border-gray-300 dark:border-gray-700 bg-gray-100 dark:bg-gray-800 text-gray-900 dark:text-white placeholder:text-gray-400 dark:placeholder:text-gray-500 rounded-lg h-10 p-2 focus:outline-none focus:border-blue-600"
           required

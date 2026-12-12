@@ -3,6 +3,7 @@ import { useProducts } from '../hooks/useProducts';
 import BannerSection from '../components/home_components/BannerSection';
 import FeaturedProducts from '../components/home_components/FeaturedProducts';
 import StoreFeatures from '../components/home_components/StoreFeatures';
+import { Navigate } from 'react-router-dom';
 
 interface HomeProps {
   addToCart: (product: Product) => void;
@@ -11,6 +12,10 @@ interface HomeProps {
 export default function Home({ addToCart }: HomeProps) {
   const { products, loading, error } = useProducts();
   const featuredProducts = products.slice(0, 3);
+
+  if (!localStorage.getItem("token")) {
+    return <Navigate to="/login" replace/>;
+  }
 
   return (
     <main className="flex-grow">
