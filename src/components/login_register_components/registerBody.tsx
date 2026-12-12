@@ -1,4 +1,4 @@
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 
 const RegisterBody = () => {
   const navigate = useNavigate();
@@ -6,11 +6,6 @@ const RegisterBody = () => {
   const handleSubmit = (e: React.FormEvent<HTMLButtonElement>) => {
     e.preventDefault();
     navigate('/');
-  };
-
-  const goToLogin = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    e.preventDefault();
-    navigate('/login');
   };
 
   return (
@@ -24,7 +19,7 @@ const RegisterBody = () => {
           id="Name"
           placeholder="e.g Ayham Jamous"
           name="Name"
-          className="w-full border border-gray-300 dark:border-gray-700 bg-gray-100 dark:bg-gray-800 text-gray-900 dark:text-white rounded-lg h-10 p-2 focus:outline-none focus:border-blue-600"
+          className="w-full border border-gray-300 dark:border-gray-700 bg-gray-100 dark:bg-gray-800 text-gray-900 dark:text-white placeholder:text-gray-400 dark:placeholder:text-gray-500 rounded-lg h-10 p-2 focus:outline-none focus:border-blue-600"
           required
         />
       </div>
@@ -38,7 +33,7 @@ const RegisterBody = () => {
           id="Email"
           name="Email"
           placeholder="name@domain.com"
-          className="w-full border border-gray-300 dark:border-gray-700 bg-gray-100 dark:bg-gray-800 text-gray-900 dark:text-white rounded-lg h-10 p-2 focus:outline-none focus:border-blue-600"
+          className="w-full border border-gray-300 dark:border-gray-700 bg-gray-100 dark:bg-gray-800 text-gray-900 dark:text-white placeholder:text-gray-400 dark:placeholder:text-gray-500 rounded-lg h-10 p-2 focus:outline-none focus:border-blue-600"
           required
         />
       </div>
@@ -53,7 +48,7 @@ const RegisterBody = () => {
             placeholder="Enter your password"
             id="Password"
             name="Password"
-            className="w-full border border-gray-300 dark:border-gray-700 bg-gray-100 dark:bg-gray-800 text-gray-900 dark:text-white rounded-lg h-10 p-2 focus:outline-none focus:border-blue-600"
+            className="w-full border border-gray-300 dark:border-gray-700 bg-gray-100 dark:bg-gray-800 text-gray-900 dark:text-white placeholder:text-gray-400 dark:placeholder:text-gray-500 rounded-lg h-10 p-2 focus:outline-none focus:border-blue-600"
             required
           />
         </div>
@@ -67,7 +62,7 @@ const RegisterBody = () => {
             placeholder="Confirm your password"
             id="confirmPassword"
             name="confirmPassword"
-            className="w-full border border-gray-300 dark:border-gray-700 bg-gray-100 dark:bg-gray-800 text-gray-900 dark:text-white rounded-lg h-10 p-2 focus:outline-none focus:border-blue-600"
+            className="w-full border border-gray-300 dark:border-gray-700 bg-gray-100 dark:bg-gray-800 text-gray-900 dark:text-white placeholder:text-gray-400 dark:placeholder:text-gray-500 rounded-lg h-10 p-2 focus:outline-none focus:border-blue-600"
             required
           />
         </div>
@@ -83,13 +78,12 @@ const RegisterBody = () => {
 
       <div className="flex flex-row gap-1 text-sm">
         <div className="text-gray-500 dark:text-gray-400">Already have an account?</div>
-        <a
-          href="/login"
-          onClick={goToLogin}
+        <Link
+          to="/login"
           className="text-blue-700 dark:text-blue-400 font-bold hover:underline"
         >
           Login
-        </a>
+        </Link>
       </div>
     </>
   );
