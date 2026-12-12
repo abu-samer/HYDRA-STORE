@@ -13,9 +13,7 @@ export default function Home({ addToCart }: HomeProps) {
   const { products, loading, error } = useProducts();
   const featuredProducts = products.slice(0, 3);
 
-  if (!localStorage.getItem("token")) {
-    return <Navigate to="/login" replace/>;
-  }
+  
 
   return (
     <main className="flex-grow">
