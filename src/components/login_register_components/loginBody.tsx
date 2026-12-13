@@ -13,6 +13,12 @@ const LoginBody = () => {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
 
+  const logout = () => {
+    localStorage.clear();
+  }
+
+  logout();
+
   const handleSubmit = async (e: React.FormEvent<HTMLButtonElement>) => {
     e.preventDefault();
     setError("");
@@ -27,6 +33,7 @@ const LoginBody = () => {
         uid: credentianl.user.uid,
         email: credentianl.user.email
       }));
+
       navigate("/");
       if (!localStorage.getItem("token")) {
         
