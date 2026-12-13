@@ -47,7 +47,7 @@ export default function Header({ cartCount, darkMode, toggleDarkMode }: HeaderPr
             to="/login"
             className="px-3 py-1.5 sm:px-4 border border-blue-600 dark:border-blue-400 text-blue-600 dark:text-blue-400 text-xs sm:text-sm font-semibold rounded-lg hover:bg-blue-600 hover:text-white transition"
           >
-            Login
+            Logout - Login
           </Link>
         </div>
 

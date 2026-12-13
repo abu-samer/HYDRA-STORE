@@ -30,7 +30,7 @@ const FirstDiv = ({ product, addToCart }: FirstDivProps) => {
             ${product.price}
           </h1>
           <h4 className="text-orange-400 bg-orange-100 dark:bg-orange-950/50 font-bold rounded-2xl px-2 py-1">
-            ★ {product.rating ?? 4.9}
+            ★ 4.9
           </h4>
         </div>
 
