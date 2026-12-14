@@ -3,9 +3,9 @@ import type { CartProduct } from "../types/cart";
 
 type CartItemProps = {
   product: CartProduct;
-  onIncrease: (id: number) => void;
-  onDecrease: (id: number) => void;
-  onRemove: (id: number) => void;
+  onIncrease: (id: string) => void;
+  onDecrease: (id: string) => void;
+  onRemove: (id: string) => void;
 };
 
 export default function CartItem({ product, onIncrease, onDecrease, onRemove }: CartItemProps) {

@@ -21,10 +21,10 @@ export type CartContextValue = CartSummary & {
   loading: boolean;
   error: string | null;
   addProductToCart: (product: StoreProduct) => void;
-  addCatalogProductToCart: (productId: number) => void;
-  increaseQuantity: (id: number) => void;
-  decreaseQuantity: (id: number) => void;
-  removeProduct: (id: number) => void;
+  addCatalogProductToCart: (productId: string) => void;
+  increaseQuantity: (id: string) => void;
+  decreaseQuantity: (id: string) => void;
+  removeProduct: (id: string) => void;
   clearCart: () => void;
   cartCount: number;
 };
@@ -80,22 +80,22 @@ export function CartProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const addCatalogProductToCart = useCallback(
-    (productId: number) => {
+    (productId: string) => {
       const product = storeProducts.find((item) => item.id === productId);
       if (product) addProductToCart(product);
     },
     [addProductToCart]
   );
 
-  const increaseQuantity = useCallback((id: number) => {
+  const increaseQuantity = useCallback((id: string) => {
     setProducts((current) => changeQuantity(current, id, 1));
   }, []);
 
-  const decreaseQuantity = useCallback((id: number) => {
+  const decreaseQuantity = useCallback((id: string) => {
     setProducts((current) => changeQuantity(current, id, -1));
   }, []);
 
-  const removeCartProduct = useCallback((id: number) => {
+  const removeCartProduct = useCallback((id: string) => {
     setProducts((current) => removeProduct(current, id));
   }, []);
 

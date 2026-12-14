@@ -19,9 +19,7 @@ export function useProductFilters(products: Product[], isOffersOnly: boolean) {
     return products.filter((product) => {
       const matchesCategory =
         selectedCategory === 'All Products' || product.category === selectedCategory;
-      const matchesSearch = product.name
-        .toLowerCase()
-        .includes(searchQuery.trim().toLowerCase());
+      const matchesSearch = product.name.toLowerCase().includes(searchQuery.trim().toLowerCase());
       const matchesOffer = !isOffersOnly || Boolean(product.oldPrice);
 
       return matchesCategory && matchesSearch && matchesOffer;

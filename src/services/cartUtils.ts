@@ -8,13 +8,13 @@ export function addProduct(products: CartProduct[], product: StoreProduct): Cart
   return [...products, { ...product, quantity: 1 }];
 }
 
-export function changeQuantity(products: CartProduct[], id: number, change: 1 | -1): CartProduct[] {
+export function changeQuantity(products: CartProduct[], id: string, change: 1 | -1): CartProduct[] {
   return products.map((item) => item.id === id
     ? { ...item, quantity: Math.max(1, item.quantity + change) }
     : item);
 }
 
-export function removeProduct(products: CartProduct[], id: number): CartProduct[] {
+export function removeProduct(products: CartProduct[], id: string): CartProduct[] {
   return products.filter((item) => item.id !== id);
 }
 
